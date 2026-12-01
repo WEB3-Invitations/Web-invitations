@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Wedding Invitation — Scroll Video Experience</title>
+    <!-- Google Fonts: Editorial Serif + Romantic Script + Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Hide scrollbars cleanly while keeping native browser scrolling intact */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background-color: #faf8f5;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #faf8f5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Fluid proportional typography scaling across mobile, tablet, and desktop */
+        .fluid-display {
+            font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+            line-height: 1.06;
+        }
+        .fluid-heading {
+            font-size: clamp(1.35rem, 2.3vw, 2.05rem);
+            line-height: 1.15;
+        }
+        .fluid-body {
+            font-size: clamp(0.8rem, 1.05vw, 0.96rem);
+            line-height: 1.55;
+        }
+        .fluid-small {
+            font-size: clamp(0.7rem, 0.85vw, 0.82rem);
+            line-height: 1.45;
+        }
+
+        /* Crystalline Frosted Glassmorphic Card Surface with Luxury Champagne Bevel */
+        .glass-card {
+            position: relative;
+            background: linear-gradient(
+                138deg,
+                rgba(255, 254, 251, 0.54) 0%,
+                rgba(250, 244, 235, 0.30) 50%,
+                rgba(255, 253, 249, 0.46) 100%
+            );
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 24px 60px -18px rgba(28, 20, 14, 0.28),
+                0 0 0 1px rgba(182, 141, 92, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92),
+                inset 0 -1px 0 rgba(182, 141, 92, 0.20),
+                inset 1px 0 0 rgba(255, 255, 255, 0.50);
+            contain: layout style;
+            will-change: transform, opacity;
+        }
+
+        /* Specular glass sheen reflection along top edge */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(
+                158deg,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 248, 236, 0.08) 38%,
+                rgba(255, 255, 255, 0) 64%,
+                rgba(212, 175, 122, 0.12) 100%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Fine inner champagne stationery rule inside each glass card */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: calc(1.5rem - 6px);
+            border: 1px solid rgba(182, 141, 92, 0.22);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Inner glass sub-panel for schedules, maps, and form blocks */
+        .glass-inset {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(252, 247, 239, 0.30) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.68);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.78),
+                0 4px 14px -6px rgba(34, 24, 16, 0.08);
+        }
+
+        /* Luxury Ornamental Gold Divider */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: rgba(154, 114, 66, 0.82);
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(168, 128, 78, 0.48), transparent);
+        }
+
+        /* Subtle Ambient Paper & Champagne Glow for Welcome Screen */
+        .stationery-bg {
+            background:
+                radial-gradient(circle at 18% 15%, rgba(235, 214, 182, 0.35), transparent 46%),
+                radial-gradient(circle at 82% 85%, rgba(224, 198, 160, 0.32), transparent 48%),
+                linear-gradient(180deg, #fcfaf6 0%, #f5efe6 100%);
+        }
+
+        /* Cinematic Soft Vignette & Fine Inner Frame over Video */
+        .video-vignette {
+            background:
+                linear-gradient(180deg, rgba(24, 19, 15, 0.24) 0%, rgba(24, 19, 15, 0) 16%, rgba(24, 19, 15, 0) 82%, rgba(24, 19, 15, 0.28) 100%);
+        }
+
+        /* Floating Champagne Dust Motes (Lightweight GPU Transform) */
+        @keyframes floatMote {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.2; }
+            50% { transform: translate3d(10px, -22px, 0) scale(1.25); opacity: 0.55; }
+        }
+        .ambient-mote {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(238, 208, 160, 0.9) 0%, rgba(238, 208, 160, 0) 70%);
+            pointer-events: none;
+            animation: floatMote var(--dur, 9s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Proportional card sizing & mobile GPU compositing optimization */
+        .stage-card-shell {
+            position: fixed;
+            width: clamp(270px, 84vw, 455px);
+            max-height: calc(100lvh - 6.5rem);
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        .stage-left {
+            left: clamp(0.75rem, 4.5vw, 4.5rem);
+        }
+
+        .stage-right {
+            right: clamp(0.75rem, 4.5vw, 4.5rem);
+        }
+
+        @media (min-width: 768px) {
+            .stage-card-shell {
+                top: 50%;
+                width: clamp(320px, 37vw, 470px);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .stage-card-shell {
+                bottom: 4.75rem;
+                width: clamp(256px, 82vw, 355px);
+                max-height: 62lvh;
+            }
+            .glass-card {
+                backdrop-filter: blur(12px) saturate(135%);
+                -webkit-backdrop-filter: blur(12px) saturate(135%);
+            }
+        }
+
+        /* Subtle breathing animation for initial scroll indicator */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.65; }
+            50% { transform: translateY(4px); opacity: 1; }
+        }
+        .animate-gentle-bounce {
+            animation: gentleBounce 2.2s ease-in-out infinite;
+        }
+
+        /* Prevent iOS/Android long-press callout and selection on the Hold-to-Scroll button */
+        .hold-scroll-btn {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-900 selection:bg-amber-200/60">
+
+    <!-- Top GPU-Accelerated Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-stone-900/10 pointer-events-none">
+        <div id="scrollProgressBar" class="h-full w-full bg-amber-900/80 origin-left" style="transform: scale3d(0, 1, 1);"></div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification (Replaces alert) -->
+    <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] max-w-sm w-[92vw] opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-stone-900/95 text-stone-50 text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center justify-between gap-3">
+            <span id="toastMessage">Notification</span>
+            <button type="button" onclick="hideToast()" class="text-stone-400 hover:text-white text-sm font-semibold px-1 cursor-pointer">✕</button>
+        </div>
+    </div>
+
+    <!-- Main Scroll Runway Container (Visible immediately so local file:// loads never render blank) -->
+    <div id="scrollContainer" class="relative bg-[#faf8f5]" style="min-height: 1400vh;">
+
+        <!-- Sticky Full-Bleed Viewport (Uses 100lvh to prevent mobile URL-bar jump) -->
+        <div class="sticky top-0 left-0 w-full h-[100lvh] overflow-hidden flex items-center justify-center bg-[#faf8f5]">
+            <!-- Primary Video Element -->
+            <video
+                id="scrubVideo"
+                playsinline
+                webkit-playsinline
+                x5-playsinline
+                muted
+                preload="auto"
+                class="w-full h-full object-cover pointer-events-none transition-opacity duration-300"
+            ></video>
+
+            <!-- Built-in 2D Wedding Silhouette Demo Canvas -->
+            <canvas
+                id="demoCanvas"
+                class="hidden absolute inset-0 w-full h-full pointer-events-none"
+            ></canvas>
+
+            <!-- Soft Cinematic Vignette & Fine Champagne Editorial Frame -->
+            <div class="pointer-events-none absolute inset-0 video-vignette"></div>
+            <div class="pointer-events-none absolute inset-2.5 sm:inset-4 rounded-2xl sm:rounded-3xl border border-white/35 shadow-[inset_0_0_0_1px_rgba(182,141,92,0.18)]"></div>
+
+            <!-- Delicate Floating Champagne Light Motes -->
+            <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                <span class="ambient-mote w-2.5 h-2.5 top-[18%] left-[12%]" style="--dur: 9s; --delay: 0s;"></span>
+                <span class="ambient-mote w-2 h-2 top-[34%] right-[16%]" style="--dur: 11s; --delay: 1.5s;"></span>
+                <span class="ambient-mote w-3 h-3 bottom-[28%] left-[22%]" style="--dur: 10s; --delay: 3s;"></span>
+                <span class="ambient-mote w-2 h-2 bottom-[22%] right-[24%]" style="--dur: 8.5s; --delay: 0.8s;"></span>
+            </div>
+        </div>
+
+        <!-- Floating Top Editorial Masthead (Keeps the experience anchored & luxurious) -->
+        <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none w-[90vw] max-w-xl flex items-center justify-center">
+            <div class="pointer-events-auto px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/55 backdrop-blur-md border border-white/75 shadow-[0_8px_30px_-10px_rgba(28,20,14,0.2)] flex items-center gap-2.5 sm:gap-3.5">
+                <span id="mastheadMonogram" class="font-serif text-sm sm:text-base font-semibold tracking-[0.14em] text-amber-950">A&amp;L</span>
+                <span class="h-3 w-px bg-amber-900/25"></span>
+                <span id="mastheadChapter" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium text-stone-800 whitespace-nowrap">01 • Save The Date</span>
+                <span class="hidden sm:inline-block h-3 w-px bg-amber-900/25"></span>
+                <span id="mastheadDateShort" class="hidden sm:inline-block text-[10px] uppercase tracking-[0.16em] text-stone-600 whitespace-nowrap">Oct 24, 2027</span>
+            </div>
+        </header>
+
+        <!-- Interactive 6-Stage Chapter Navigation Rail (Desktop Right Edge) -->
+        <nav aria-label="Invitation chapters" class="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2.5 px-2 py-3 rounded-full bg-white/45 backdrop-blur-md border border-white/70 shadow-sm">
+            <button type="button" onclick="previewStage(0)" data-rail-idx="0" title="01 • Save The Date" class="chapter-rail-dot w-2.5 h-2.5 rounded-full bg-amber-900/80 transition-all duration-300 cursor-pointer"></button>
+            <button type="button" onclick="previewStage(1)" data-rail-idx="1" title="02 • The Invitation" class="chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer"></button>
+            <button type="button" onclick="previewStage(2)" data-rail-idx="2" title="03 • Order of Events" class="chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer"></button>
+            <button type="button" onclick="previewStage(3)" data-rail-idx="3" title="04 • Dress Code & Notes" class="chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer"></button>
+            <button type="button" onclick="previewStage(4)" data-rail-idx="4" title="05 • Venue & Map" class="chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer"></button>
+            <button type="button" onclick="previewStage(5)" data-rail-idx="5" title="06 • RSVP" class="chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer"></button>
+        </nav>
+
+        <!-- =================================================================== -->
+        <!-- 6 SEQUENTIAL ALTERNATING LEFT & RIGHT CRYSTALLINE GLASS CARDS       -->
+        <!-- =================================================================== -->
+
+        <!-- STAGE 1 (LEFT): Couple Hero, Wedding Date & Live Countdown -->
+        <section id="stageCard0" class="stage-card-shell stage-left">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-3.5 sm:space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">01 • Save The Date</span>
+                    <span id="card1Subtitle" class="text-[10px] uppercase tracking-[0.18em] text-stone-700 font-medium">Together Forever</span>
+                </div>
+
+                <div class="space-y-1 text-center sm:text-left">
+                    <p class="font-script text-2xl sm:text-3xl text-amber-900/90 leading-none">The Wedding of</p>
+                    <h2 id="card1Names" class="font-serif fluid-display text-stone-950 font-medium tracking-tight">Amara &amp; Liam</h2>
+                    <p id="card1Date" class="text-xs sm:text-sm font-medium uppercase tracking-[0.16em] text-amber-950/90 pt-0.5">Saturday, October 24, 2027</p>
+                </div>
+
+                <div class="gold-divider">
+                    <span class="text-[10px]">✦</span>
+                </div>
+
+                <div class="glass-inset rounded-2xl p-3.5 sm:p-4 space-y-1">
+                    <p id="card1City" class="fluid-body font-medium text-stone-900">The Glass Conservatory • Constantia Valley, Cape Town</p>
+                    <p id="card1Arrival" class="fluid-small text-stone-700">Guest arrival from 14:30 • Ceremony begins promptly at 15:00</p>
+                </div>
+
+                <!-- Live Wedding Countdown Strip -->
+                <div id="countdownStrip" class="grid grid-cols-3 gap-2 text-center">
+                    <div class="glass-inset rounded-xl py-2 px-1">
+                        <p id="cdDays" class="font-serif text-lg sm:text-xl font-semibold text-stone-950 leading-none">--</p>
+                        <p class="text-[9px] uppercase tracking-[0.18em] text-stone-600 mt-1">Days</p>
+                    </div>
+                    <div class="glass-inset rounded-xl py-2 px-1">
+                        <p id="cdHours" class="font-serif text-lg sm:text-xl font-semibold text-stone-950 leading-none">--</p>
+                        <p class="text-[9px] uppercase tracking-[0.18em] text-stone-600 mt-1">Hours</p>
+                    </div>
+                    <div class="glass-inset rounded-xl py-2 px-1">
+                        <p id="cdMins" class="font-serif text-lg sm:text-xl font-semibold text-stone-950 leading-none">--</p>
+                        <p class="text-[9px] uppercase tracking-[0.18em] text-stone-600 mt-1">Mins</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-0.5 text-stone-700">
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-medium">Scroll slowly to begin</span>
+                    <svg class="animate-gentle-bounce text-amber-900" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 2 (RIGHT): Formal Invitation & Story -->
+        <section id="stageCard1" class="stage-card-shell stage-right">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">02 • The Invitation</span>
+                    <span class="font-script text-xl text-amber-900">With Joy</span>
+                </div>
+
+                <p id="card2Families" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-stone-700 font-medium">
+                    Together with their families
+                </p>
+
+                <blockquote id="card2InviteBody" class="font-serif fluid-heading italic text-stone-950 leading-snug">
+                    “Request the honor of your presence as we exchange vows and celebrate the beginning of our forever.”
+                </blockquote>
+
+                <div class="gold-divider">
+                    <span class="text-[10px]">✦</span>
+                </div>
+
+                <div class="glass-inset rounded-2xl p-3.5 sm:p-4">
+                    <p id="card2StoryNote" class="fluid-small text-stone-800">
+                        From our very first coffee in autumn to this sunlit afternoon surrounded by the people we love most, every step has led us here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 3 (LEFT): Order of Events / Timeline -->
+        <section id="stageCard2" class="stage-card-shell stage-left">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">03 • Order of Events</span>
+                    <span class="font-script text-xl text-amber-900">The Day</span>
+                </div>
+
+                <div>
+                    <h3 class="font-serif fluid-heading text-stone-950 font-medium">Wedding Day Schedule</h3>
+                    <div class="gold-divider mt-2">
+                        <span class="text-[10px]">✦</span>
+                    </div>
+                </div>
+
+                <div class="glass-inset rounded-2xl p-4 relative">
+                    <div id="card3TimelineList" class="relative space-y-3.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 4 (RIGHT): Dress Code, Color Palette, Guest Notes & Calendar Export -->
+        <section id="stageCard3" class="stage-card-shell stage-right">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-3.5 sm:space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">04 • Guest Details</span>
+                    <span class="font-script text-xl text-amber-900">Attire</span>
+                </div>
+
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-amber-950/80 font-semibold">Dress Code</p>
+                    <h3 id="card4DressTitle" class="font-serif fluid-heading text-stone-950 font-medium mt-0.5">Garden Formal / Black Tie Optional</h3>
+                </div>
+
+                <!-- Suggested Wedding Color Palette Swatches -->
+                <div class="flex items-center justify-between gap-2 glass-inset rounded-2xl px-3.5 py-2.5">
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-stone-700 font-semibold">Color Palette</span>
+                    <div class="flex items-center gap-1.5">
+                        <span title="Ivory" class="w-5 h-5 rounded-full border border-stone-300 shadow-xs" style="background:#f5efe6;"></span>
+                        <span title="Champagne" class="w-5 h-5 rounded-full border border-white/80 shadow-xs" style="background:#d9c2a3;"></span>
+                        <span title="Botanical Sage" class="w-5 h-5 rounded-full border border-white/80 shadow-xs" style="background:#8a9a84;"></span>
+                        <span title="Warm Terracotta" class="w-5 h-5 rounded-full border border-white/80 shadow-xs" style="background:#a66c55;"></span>
+                        <span title="Espresso" class="w-5 h-5 rounded-full border border-white/80 shadow-xs" style="background:#2c2420;"></span>
+                    </div>
+                </div>
+
+                <div class="glass-inset rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+                    <p id="card4DressDesc" class="fluid-body text-stone-800">
+                        Floor-length gowns, tailored suits, and warm neutral or botanical tones are warmly encouraged.
+                    </p>
+                    <div class="h-px bg-amber-900/15"></div>
+                    <p id="card4TravelNote" class="fluid-small text-stone-700">
+                        Unplugged ceremony: please keep cameras tucked away until the recessional. Adults-only evening reception.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="downloadICS()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 hover:from-stone-800 hover:to-stone-800 text-amber-50 text-xs font-medium tracking-wide flex items-center justify-center gap-2 shadow-md transition cursor-pointer border border-amber-200/20"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                    </svg>
+                    <span>Add to Calendar (.ics)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 5 (LEFT): Venue & Interactive Google Map -->
+        <section id="stageCard4" class="stage-card-shell stage-left">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">05 • Venue &amp; Map</span>
+                    <span class="font-script text-xl text-amber-900">Directions</span>
+                </div>
+
+                <div>
+                    <h3 id="card5VenueName" class="font-serif fluid-heading text-stone-950 font-medium">The Glass Conservatory</h3>
+                    <p id="card5VenueAddress" class="fluid-small text-stone-800 mt-0.5">42 Vineyard Lane, Constantia, Cape Town</p>
+                </div>
+
+                <!-- Embedded Google Maps Iframe -->
+                <div class="rounded-2xl overflow-hidden border border-white/80 shadow-inner bg-stone-200/70 h-36 sm:h-44 ring-1 ring-amber-900/15">
+                    <iframe
+                        id="venueMapIframe"
+                        title="Wedding Venue Location Map"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src=""
+                    ></iframe>
+                </div>
+
+                <p id="card5GateNote" class="fluid-small text-stone-700">
+                    Complimentary valet parking available at the North Estate Gate.
+                </p>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                    <button
+                        type="button"
+                        onclick="copyVenueAddress()"
+                        class="py-2.5 px-3 rounded-xl bg-white/70 hover:bg-white/95 border border-white/85 text-stone-900 text-xs font-medium transition cursor-pointer"
+                    >
+                        Copy Address
+                    </button>
+                    <a
+                        id="openMapsLink"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 hover:from-stone-800 hover:to-stone-800 text-amber-50 text-xs font-medium text-center transition border border-amber-200/20"
+                    >
+                        Open in Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 6 (RIGHT — ANCHORED AT END): Inline RSVP Card -->
+        <section id="stageCard5" class="stage-card-shell stage-right">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-amber-900/20 text-[10px] uppercase tracking-[0.2em] font-semibold text-amber-950">06 • RSVP</span>
+                    <span id="card6DeadlineBadge" class="text-[10px] uppercase tracking-[0.14em] text-amber-950 font-semibold">Kindly Reply by Sept 15</span>
+                </div>
+
+                <div id="rsvpFormWrapper" class="space-y-3.5">
+                    <div>
+                        <p class="font-script text-2xl text-amber-900 leading-none">Répondez s'il vous plaît</p>
+                        <h3 class="font-serif fluid-heading text-stone-950 font-medium mt-0.5">Will You Join Us?</h3>
+                        <p id="card6Sub" class="fluid-small text-stone-700 mt-0.5">Please confirm your attendance for Amara &amp; Liam’s wedding celebration.</p>
+                    </div>
+
+                    <form onsubmit="handleRSVPSubmit(event)" class="space-y-2.5">
+                        <input
+                            type="text"
+                            id="rsvpName"
+                            required
+                            placeholder="Full Name(s)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/65 border border-white/80 text-xs sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-900/40"
+                        />
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <select
+                                id="rsvpAttending"
+                                class="w-full px-3 py-2.5 rounded-xl bg-white/65 border border-white/80 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-900/40"
+                            >
+                                <option value="yes">Joyfully Accepts</option>
+                                <option value="no">Regretfully Declines</option>
+                            </select>
+
+                            <select
+                                id="rsvpGuests"
+                                class="w-full px-3 py-2.5 rounded-xl bg-white/65 border border-white/80 text-xs sm:text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-900/40"
+                            >
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="rsvpDietary"
+                            placeholder="Dietary requirements or song request (optional)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/65 border border-white/80 text-xs sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-900/40"
+                        />
+
+                        <button
+                            type="submit"
+                            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 hover:from-stone-800 hover:to-stone-800 text-amber-50 text-xs sm:text-sm font-medium tracking-wide shadow-md transition cursor-pointer border border-amber-200/20"
+                        >
+                            Send RSVP Response
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RSVP Confirmation State -->
+                <div id="rsvpConfirmation" class="hidden text-center py-4 space-y-3">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-amber-900/15 text-amber-950 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h3 id="rsvpConfirmHeading" class="font-serif text-2xl text-stone-950 font-medium">Thank You</h3>
+                    <p id="rsvpConfirmSub" class="fluid-small text-stone-700"></p>
+                    <button
+                        type="button"
+                        onclick="resetRSVPForm()"
+                        class="text-xs font-medium text-amber-950 underline underline-offset-4 hover:opacity-75 cursor-pointer"
+                    >
+                        Edit Response
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile-Only Press-and-Hold Auto-Scroll Button (Bottom-Left) -->
+        <button
+            type="button"
+            id="holdScrollBtn"
+            aria-label="Press and hold to scroll through the invitation"
+            class="hold-scroll-btn md:hidden fixed bottom-4 left-4 z-40 h-9 px-3.5 rounded-full bg-white/90 backdrop-blur-md border border-stone-200/90 shadow-md text-xs font-medium text-stone-800 flex items-center gap-1.5 transition-all duration-150 cursor-pointer"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <span id="holdScrollLabel">Hold to Scroll</span>
+        </button>
+    </div>
+
+    <script>
+        // =========================================================================
+        // BACKEND-INJECTED INVITATION PAYLOAD
+        // Place your video in the same folder as this HTML file named "wedding.mp4"
+        // (or "wedding.mov" / "wedding.webm") and it will load automatically.
+        // =========================================================================
+        const BACKEND_INVITATION_DATA = window.__INVITATION_DATA__ || {
+            videoUrl: 'wedding.mp4', // <-- Automatically loads "wedding.mp4" from the same folder
+            rsvpEndpoint: '', // <-- Optional backend POST endpoint to save guest RSVPs
+            coupleNames: 'Amara & Liam',
+            heroSubtitle: 'Together Forever',
+            weddingDate: 'Saturday, October 24, 2027',
+            icsStartUTC: '20271024T130000Z',
+            icsEndUTC: '20271024T220000Z',
+            arrivalNote: 'Guest arrival from 14:30 • Ceremony begins promptly at 15:00',
+            familiesLine: 'Together with their families',
+            inviteMessage: 'Request the honor of your presence as we exchange vows and celebrate the beginning of our forever.',
+            storyNote: 'From our very first coffee in autumn to this sunlit afternoon surrounded by the people we love most, every step has led us here.',
+            timeline: [
+                { time: '15:00', title: 'Garden Ceremony' },
+                { time: '16:15', title: 'Aperitifs & Jazz' },
+                { time: '18:00', title: 'Candlelit Dinner' },
+                { time: '20:30', title: 'First Dance & Celebration' }
+            ],
+            dressCode: 'Garden Formal / Black Tie Optional',
+            dressDesc: 'Floor-length gowns, tailored suits, and warm neutral or botanical tones are warmly encouraged.',
+            travelNote: 'Unplugged ceremony: please keep cameras tucked away until the recessional. Adults-only evening reception.',
+            venueName: 'The Glass Conservatory',
+            venueAddress: 'Constantia, Cape Town, South Africa',
+            gateNote: 'Complimentary valet parking available at the North Estate Gate.',
+            rsvpDeadline: 'Kindly Reply by Sept 15'
+        };
+
+        // =========================================================================
+        // CORE DOM REFERENCES & RUNTIME STATE
+        // =========================================================================
+        const video = document.getElementById('scrubVideo');
+        const demoCanvas = document.getElementById('demoCanvas');
+        const demoCtx = demoCanvas.getContext('2d', { alpha: false });
+
+        const loadingCurtain = document.getElementById('loadingCurtain');
+        const scrollContainer = document.getElementById('scrollContainer');
+        const scrollProgressBar = document.getElementById('scrollProgressBar');
+
+        const toastBanner = document.getElementById('toastBanner');
+        const toastMessage = document.getElementById('toastMessage');
+        const holdScrollBtn = document.getElementById('holdScrollBtn');
+        const holdScrollLabel = document.getElementById('holdScrollLabel');
+        const mastheadMonogram = document.getElementById('mastheadMonogram');
+        const mastheadChapter = document.getElementById('mastheadChapter');
+        const mastheadDateShort = document.getElementById('mastheadDateShort');
+        const chapterRailDots = Array.from(document.querySelectorAll('.chapter-rail-dot'));
+
+        const STAGE_LABELS = [
+            '01 • Save The Date',
+            '02 • The Invitation',
+            '03 • Order of Events',
+            '04 • Guest Details',
+            '05 • Venue & Map',
+            '06 • RSVP'
+        ];
+        let activeChapterIdx = 0;
+
+        // 6 Sequential Alternating Stage Cards (Left, Right, Left, Right, Left, Right-Anchored)
+        const stageCards = [
+            document.getElementById('stageCard0'),
+            document.getElementById('stageCard1'),
+            document.getElementById('stageCard2'),
+            document.getElementById('stageCard3'),
+            document.getElementById('stageCard4'),
+            document.getElementById('stageCard5')
+        ];
+
+        // Scroll Progress Windows for each of the 6 stages
+        const STAGE_RANGES = [
+            { start: 0.00, end: 0.16, side: 'left',  anchoredStart: true,  anchoredEnd: false },
+            { start: 0.15, end: 0.33, side: 'right', anchoredStart: false, anchoredEnd: false },
+            { start: 0.32, end: 0.50, side: 'left',  anchoredStart: false, anchoredEnd: false },
+            { start: 0.49, end: 0.67, side: 'right', anchoredStart: false, anchoredEnd: false },
+            { start: 0.66, end: 0.84, side: 'left',  anchoredStart: false, anchoredEnd: false },
+            { start: 0.83, end: 1.00, side: 'right', anchoredStart: false, anchoredEnd: true  }
+        ];
+
+        // Playback & Viewport State
+        const isTouchOrMobile = window.matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const MIN_SEEK_INTERVAL_MS = isTouchOrMobile ? 33 : 16;
+
+        let isFallbackCanvas = false;
+        let isVideoReady = false;
+        let isVideoUnlocked = false;
+        let isLoopRunning = false;
+        let effectiveDuration = 10;
+
+        let targetTime = 0;
+        let currentTime = 0;
+        let lastVideoSeekTimestamp = 0;
+        let isHoldScrolling = false;
+        let useFallbackHoldScroll = false;
+        let lastScrubFrameTime = 0;
+
+        let cachedViewportW = window.innerWidth;
+        let cachedViewportH = window.innerHeight;
+        let cachedMaxScroll = 1;
+        let isDesktopLayout = window.innerWidth >= 768;
+        let toastTimer = null;
+
+        // =========================================================================
+        // MOBILE VIDEO DECODER UNLOCK & HELPER UTILITIES
+        // =========================================================================
+        function unlockMobileVideo() {
+            if (isFallbackCanvas || isVideoUnlocked || !video.src) return;
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            const p = video.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    isVideoUnlocked = true;
+                    if (!isHoldScrolling) {
+                        video.pause();
+                        try {
+                            video.currentTime = Math.max(0.001, currentTime);
+                        } catch (e) {}
+                    }
+                }).catch(() => {});
+            }
+        }
+
+        window.addEventListener('touchstart', unlockMobileVideo, { passive: true });
+        window.addEventListener('click', unlockMobileVideo, { passive: true });
+
+        // Smooth Hermite interpolation helper
+        function smoothstep(edge0, edge1, x) {
+            const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+            return t * t * (3 - 2 * t);
+        }
+
+        // Unhurried cinematic scroll runway calculator
+        function getScrollHeightVh(durationSec) {
+            const pxPerSec = isTouchOrMobile ? 320 : 280;
+            const minVh = isTouchOrMobile ? 1400 : 1250;
+            return Math.max(minVh, Math.round(durationSec * pxPerSec));
+        }
+
+        function recalcScrollBounds() {
+            cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            isDesktopLayout = window.innerWidth >= 768;
+        }
+
+        function dismissLoadingCurtain() {
+            if (!loadingCurtain) return;
+            loadingCurtain.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                loadingCurtain.style.display = 'none';
+            }, 700);
+        }
+
+        function resizeCanvases(force) {
+            const newW = window.innerWidth;
+            const newH = window.innerHeight;
+
+            // Ignore minor vertical height changes from mobile browser URL bar show/hide
+            if (!force && newW === cachedViewportW && Math.abs(newH - cachedViewportH) < 120) {
+                return;
+            }
+
+            cachedViewportW = newW;
+            cachedViewportH = newH;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, isTouchOrMobile ? 1.5 : 2);
+            demoCanvas.width = Math.round(newW * dpr);
+            demoCanvas.height = Math.round(newH * dpr);
+            demoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            recalcScrollBounds();
+
+            if (isFallbackCanvas) {
+                renderDemoSilhouetteFrame(currentTime / Math.max(0.01, effectiveDuration));
+            }
+        }
+
+        window.addEventListener('resize', () => resizeCanvases(false), { passive: true });
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => resizeCanvases(true), 250);
+        }, { passive: true });
+
+        // Zero-layout-read native scroll listener
+        window.addEventListener('scroll', () => {
+            if (!isVideoReady || !effectiveDuration) return;
+            // While Hold-to-Scroll is driving native video.play(), video drives scroll instead
+            if (isHoldScrolling && !isFallbackCanvas && !useFallbackHoldScroll && !video.paused) return;
+            const frac = Math.max(0, Math.min(1, window.scrollY / cachedMaxScroll));
+            targetTime = frac * effectiveDuration;
+            scrollProgressBar.style.transform = `scale3d(${frac.toFixed(4)}, 1, 1)`;
+        }, { passive: true });
+
+        // =========================================================================
+        // TOAST NOTIFICATIONS (REPLACES ALERT)
+        // =========================================================================
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toastBanner.classList.remove('opacity-0', 'pointer-events-none');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            toastBanner.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // =========================================================================
+        // BUILT-IN 2D WEDDING SILHOUETTE FALLBACK CANVAS
+        // =========================================================================
+        function renderDemoSilhouetteFrame(progress) {
+            const w = cachedViewportW;
+            const h = cachedViewportH;
+            const ctx = demoCtx;
+
+            // Warm ivory parchment backdrop
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#fcfaf7');
+            bgGrad.addColorStop(0.65, '#f5efe6');
+            bgGrad.addColorStop(1, '#ece3d5');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Soft sunlit halo behind the couple
+            const cx = w * 0.5;
+            const floorY = h * 0.84;
+            const figureScale = Math.min(w, h) * 0.0022;
+            const haloRadius = Math.min(w, h) * (0.24 + progress * 0.14);
+
+            const halo = ctx.createRadialGradient(cx, floorY - 110 * figureScale, 10, cx, floorY - 110 * figureScale, haloRadius);
+            halo.addColorStop(0, 'rgba(255, 246, 228, 0.95)');
+            halo.addColorStop(0.55, 'rgba(232, 209, 175, 0.28)');
+            halo.addColorStop(1, 'rgba(232, 209, 175, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(cx, floorY - 110 * figureScale, haloRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle floor shadow line
+            ctx.fillStyle = 'rgba(40, 32, 24, 0.08)';
+            ctx.beginPath();
+            ctx.ellipse(cx, floorY + 4 * figureScale, 165 * figureScale, 9 * figureScale, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Approach easing so they walk together smoothly and meet at progress = 1
+            const approach = smoothstep(0, 0.94, progress);
+            const maxSpread = Math.min(w * 0.24, 155 * figureScale);
+            const brideX = cx - (1 - approach) * maxSpread - 20 * figureScale;
+            const groomX = cx + (1 - approach) * maxSpread + 24 * figureScale;
+
+            // Gentle walking bob that settles into a still embrace at the end
+            const walkAmp = (1 - approach) * 4.5 * figureScale;
+            const bob = Math.abs(Math.sin(progress * Math.PI * 10)) * walkAmp;
+
+            ctx.fillStyle = '#181412';
+
+            // --- BRIDE SILHOUETTE (LEFT, FACING RIGHT) ---
+            ctx.save();
+            ctx.translate(brideX, floorY - bob);
+            ctx.scale(figureScale, figureScale);
+
+            // Flowing veil trailing behind
+            ctx.beginPath();
+            ctx.moveTo(-8, -190);
+            ctx.quadraticCurveTo(-55 - (1 - approach) * 28, -145, -88 - (1 - approach) * 24, -108);
+            ctx.quadraticCurveTo(-58, -92, -46, -105);
+            ctx.quadraticCurveTo(-22, -140, -2, -182);
+            ctx.closePath();
+            ctx.fill();
+
+            // Updo hair bun & head profile
+            ctx.beginPath();
+            ctx.arc(-12, -196, 12, 0, Math.PI * 2);
+            ctx.arc(4, -196, 18, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Neck, bodice & sweeping ballgown
+            ctx.beginPath();
+            ctx.moveTo(-4, -180);
+            ctx.lineTo(12, -180);
+            ctx.quadraticCurveTo(22, -152, 20, -135);
+            ctx.quadraticCurveTo(10, -118, 18, -102);
+            ctx.quadraticCurveTo(42, -55, 52, 0);
+            ctx.quadraticCurveTo(0, 8, -98, -2);
+            ctx.quadraticCurveTo(-62, -45, -24, -108);
+            ctx.quadraticCurveTo(-14, -135, -10, -162);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // --- GROOM SILHOUETTE (RIGHT, FACING LEFT) ---
+            ctx.save();
+            ctx.translate(groomX, floorY - bob * 0.85);
+            ctx.scale(figureScale, figureScale);
+
+            // Head & hair silhouette
+            ctx.beginPath();
+            ctx.arc(-2, -214, 19, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tailored tuxedo torso, leaning slightly forward as they meet
+            const lean = approach * 8;
+            ctx.beginPath();
+            ctx.moveTo(-12 - lean * 0.4, -194);
+            ctx.lineTo(14, -194);
+            ctx.quadraticCurveTo(28, -160, 26, -106);
+            ctx.lineTo(36, 0);
+            ctx.lineTo(14, 0);
+            ctx.lineTo(4, -75);
+            ctx.lineTo(-4, 0);
+            ctx.lineTo(-26, 0);
+            ctx.lineTo(-16, -105);
+            ctx.quadraticCurveTo(-22 - lean, -145, -12 - lean * 0.4, -194);
+            ctx.closePath();
+            ctx.fill();
+
+            // Reaching arm for embrace
+            ctx.beginPath();
+            ctx.moveTo(-12, -155);
+            ctx.quadraticCurveTo(-30 - approach * 16, -132, -32 - approach * 14, -116);
+            ctx.lineTo(-14, -112);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function startFallbackSilhouette() {
+            isFallbackCanvas = true;
+            isVideoUnlocked = false;
+            stopHoldScroll();
+            effectiveDuration = 10;
+
+            scrollContainer.style.height = `${getScrollHeightVh(effectiveDuration)}vh`;
+            video.classList.add('hidden');
+            demoCanvas.classList.remove('hidden');
+
+            isVideoReady = true;
+            window.scrollTo(0, 0);
+            targetTime = 0;
+            currentTime = 0;
+
+            resizeCanvases(true);
+            recalcScrollBounds();
+            renderDemoSilhouetteFrame(0);
+            updateStageCards(0);
+            dismissLoadingCurtain();
+
+            if (!isLoopRunning) {
+                isLoopRunning = true;
+                requestAnimationFrame(updateScrub);
+            }
+        }
+
+        // =========================================================================
+        // BACKEND VIDEO LOADER (NO CLIENT UPLOAD — SERVER-PROVIDED URL ONLY)
+        // =========================================================================
+        function loadBackendVideo(videoUrl, fallbackQueue = []) {
+            isFallbackCanvas = false;
+            isVideoUnlocked = false;
+            stopHoldScroll();
+
+            isVideoReady = false;
+            demoCanvas.classList.add('hidden');
+            video.classList.remove('hidden', 'opacity-0');
+
+            // Enforce inline muted properties in JS for iOS Safari & Android WebViews
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            video.setAttribute('playsinline', '');
+            video.setAttribute('webkit-playsinline', '');
+
+            // Resolve relative to current folder cleanly (handles spaces & OneDrive file:// paths)
+            try {
+                video.src = new URL(videoUrl, window.location.href).href;
+            } catch (e) {
+                video.src = videoUrl;
+            }
+            video.load();
+
+            let readyTriggered = false;
+            let failedTriggered = false;
+
+            const tryNextOrFallback = () => {
+                if (readyTriggered || failedTriggered) return;
+                failedTriggered = true;
+                if (fallbackQueue.length > 0) {
+                    const [nextUrl, ...remaining] = fallbackQueue;
+                    loadBackendVideo(nextUrl, remaining);
+                } else {
+                    startFallbackSilhouette();
+                }
+            };
+
+            const onVideoReady = () => {
+                if (readyTriggered || failedTriggered) return;
+                readyTriggered = true;
+
+                let dur = video.duration;
+                if (!dur || isNaN(dur) || dur === Infinity) {
+                    if (video.seekable && video.seekable.length > 0) {
+                        dur = video.seekable.end(0);
+                    }
+                }
+                if (!dur || isNaN(dur) || dur === Infinity) {
+                    dur = 10;
+                }
+                effectiveDuration = dur;
+
+                scrollContainer.style.height = `${getScrollHeightVh(effectiveDuration)}vh`;
+                isVideoReady = true;
+
+                // Pre-warm mobile hardware decoder and force first frame paint (0.001s iOS fix)
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isVideoUnlocked = true;
+                        video.pause();
+                        try { video.currentTime = 0.001; } catch (e) {}
+                    }).catch(() => {
+                        try { video.currentTime = 0.001; } catch (e) {}
+                    });
+                } else {
+                    try { video.currentTime = 0.001; } catch (e) {}
+                }
+
+                window.scrollTo(0, 0);
+                targetTime = 0;
+                currentTime = 0;
+
+                resizeCanvases(true);
+                recalcScrollBounds();
+                updateStageCards(0);
+                dismissLoadingCurtain();
+
+                if (!isLoopRunning) {
+                    isLoopRunning = true;
+                    requestAnimationFrame(updateScrub);
+                }
+            };
+
+            video.onloadedmetadata = onVideoReady;
+            video.onloadeddata = onVideoReady;
+            video.ondurationchange = () => {
+                if (video.duration && !isNaN(video.duration) && video.duration !== Infinity) {
+                    effectiveDuration = video.duration;
+                    scrollContainer.style.height = `${getScrollHeightVh(effectiveDuration)}vh`;
+                    recalcScrollBounds();
+                }
+            };
+
+            video.onerror = tryNextOrFallback;
+
+            setTimeout(() => {
+                if (!readyTriggered && !failedTriggered) {
+                    if (video.readyState >= 1) {
+                        onVideoReady();
+                    } else {
+                        tryNextOrFallback();
+                    }
+                }
+            }, 2500);
+        }
+
+        // =========================================================================
+        // MAIN 60FPS ANIMATION, VIDEO SCRUBBING & CARD CHOREOGRAPHY LOOP
+        // =========================================================================
+        function updateScrub(now) {
+            const dt = lastScrubFrameTime ? Math.min(0.05, (now - lastScrubFrameTime) / 1000) : 0.016;
+            lastScrubFrameTime = now;
+
+            if (isVideoReady && effectiveDuration > 0) {
+                if (isHoldScrolling) {
+                    const maxScroll = Math.max(1, cachedMaxScroll);
+
+                    // Hardware-accelerated native playback while Hold-to-Scroll is pressed on mobile
+                    if (!isFallbackCanvas && !useFallbackHoldScroll && !video.paused) {
+                        currentTime = video.currentTime;
+                        targetTime = currentTime;
+                        const frac = Math.max(0, Math.min(1, currentTime / effectiveDuration));
+                        window.scrollTo(0, frac * maxScroll);
+                        scrollProgressBar.style.transform = `scale3d(${frac.toFixed(4)}, 1, 1)`;
+
+                        if (video.ended || currentTime >= effectiveDuration - 0.04) {
+                            stopHoldScroll();
+                        }
+                    } else {
+                        // Fallback / Silhouette auto-scroll
+                        const totalPlayDuration = Math.max(10, effectiveDuration * 1.4);
+                        const scrollPxPerSec = maxScroll / totalPlayDuration;
+                        const nextY = Math.min(maxScroll, window.scrollY + scrollPxPerSec * dt);
+                        window.scrollTo(0, nextY);
+
+                        const frac = Math.max(0, Math.min(1, nextY / maxScroll));
+                        targetTime = frac * effectiveDuration;
+                        scrollProgressBar.style.transform = `scale3d(${frac.toFixed(4)}, 1, 1)`;
+
+                        if (nextY >= maxScroll - 1) {
+                            stopHoldScroll();
+                        }
+                    }
+                } else {
+                    const diff = targetTime - currentTime;
+                    if (Math.abs(diff) > 0.0003) {
+                        // Unhurried, cinematic damping so fast swipes glide smoothly through frames
+                        const lerpFactor = isTouchOrMobile ? 0.14 : 0.11;
+                        const maxStepPerFrame = effectiveDuration * 0.02;
+                        const rawStep = diff * lerpFactor;
+                        const clampedStep = Math.max(-maxStepPerFrame, Math.min(maxStepPerFrame, rawStep));
+                        currentTime += clampedStep;
+                        if (Math.abs(targetTime - currentTime) < 0.0004) {
+                            currentTime = targetTime;
+                        }
+                    }
+                }
+
+                const progress = Math.max(0, Math.min(1, currentTime / effectiveDuration));
+
+                if (isFallbackCanvas) {
+                    renderDemoSilhouetteFrame(progress);
+                } else if (!isHoldScrolling || useFallbackHoldScroll || video.paused) {
+                    const seekStuckRecovery = now - lastVideoSeekTimestamp > 250;
+                    if (
+                        video.readyState >= 2 &&
+                        (!video.seeking || seekStuckRecovery) &&
+                        (now - lastVideoSeekTimestamp >= MIN_SEEK_INTERVAL_MS)
+                    ) {
+                        if (Math.abs(video.currentTime - currentTime) > 0.015) {
+                            lastVideoSeekTimestamp = now;
+                            try {
+                                video.currentTime = Math.max(0.001, Math.min(effectiveDuration - 0.01, currentTime));
+                            } catch (err) {}
+                        }
+                    }
+                }
+
+                updateStageCards(progress);
+            }
+            requestAnimationFrame(updateScrub);
+        }
+
+        // Sequential Alternating Left / Right Card Animation
+        function updateStageCards(progress) {
+            let dominantIdx = activeChapterIdx;
+            let maxAlpha = -1;
+
+            for (let i = 0; i < STAGE_RANGES.length; i++) {
+                const card = stageCards[i];
+                if (!card) continue;
+
+                const range = STAGE_RANGES[i];
+                const span = range.end - range.start;
+                const local = (progress - range.start) / span;
+
+                let alpha = 0;
+                let slideX = 0;
+                let slideY = 0;
+                const dir = range.side === 'left' ? -1 : 1;
+
+                if (range.anchoredStart && progress <= range.end) {
+                    // Card 1 starts fully visible at top, glides gently out as user scrolls
+                    if (local <= 0.72) {
+                        alpha = 1;
+                    } else {
+                        const outT = smoothstep(0.72, 1.0, local);
+                        alpha = 1 - outT;
+                        slideX = dir * outT * 28;
+                        slideY = -outT * 14;
+                    }
+                } else if (range.anchoredEnd && progress >= range.start) {
+                    // Card 6 enters and remains anchored at the end so guests can RSVP
+                    const inT = smoothstep(0.0, 0.35, local);
+                    alpha = inT;
+                    slideX = dir * (1 - inT) * 32;
+                    slideY = (1 - inT) * 18;
+                } else if (local >= 0 && local <= 1) {
+                    if (local < 0.22) {
+                        const inT = smoothstep(0.0, 0.22, local);
+                        alpha = inT;
+                        slideX = dir * (1 - inT) * 34;
+                        slideY = (1 - inT) * 16;
+                    } else if (local > 0.78) {
+                        const outT = smoothstep(0.78, 1.0, local);
+                        alpha = 1 - outT;
+                        slideX = dir * outT * 28;
+                        slideY = -outT * 14;
+                    } else {
+                        alpha = 1;
+                    }
+                }
+
+                if (alpha > maxAlpha) {
+                    maxAlpha = alpha;
+                    dominantIdx = i;
+                }
+
+                if (alpha <= 0.01) {
+                    card.style.opacity = '0';
+                    card.style.visibility = 'hidden';
+                    card.style.pointerEvents = 'none';
+                } else {
+                    const scale = 0.96 + alpha * 0.04;
+                    card.style.visibility = 'visible';
+                    card.style.opacity = alpha.toFixed(3);
+                    card.style.pointerEvents = alpha > 0.55 ? 'auto' : 'none';
+
+                    if (isDesktopLayout) {
+                        const halfH = card.offsetHeight * 0.5;
+                        card.style.transform = `translate3d(${slideX.toFixed(1)}px, ${(slideY - halfH).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                    } else {
+                        card.style.transform = `translate3d(${slideX.toFixed(1)}px, ${slideY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                    }
+                }
+            }
+
+            if (dominantIdx !== activeChapterIdx && maxAlpha > 0.15) {
+                activeChapterIdx = dominantIdx;
+                if (mastheadChapter) {
+                    mastheadChapter.textContent = STAGE_LABELS[activeChapterIdx] || '';
+                }
+                chapterRailDots.forEach((dot, idx) => {
+                    if (idx === activeChapterIdx) {
+                        dot.className = 'chapter-rail-dot w-2.5 h-5 rounded-full bg-amber-900/90 transition-all duration-300 cursor-pointer';
+                    } else {
+                        dot.className = 'chapter-rail-dot w-2 h-2 rounded-full bg-stone-500/40 hover:bg-amber-900/70 transition-all duration-300 cursor-pointer';
+                    }
+                });
+            }
+        }
+
+        // Extract sleek initials monogram (e.g. "Amara & Liam" -> "A&L")
+        function extractMonogram(namesStr) {
+            const parts = namesStr.split(/&|and|\+/i).map((s) => s.trim()).filter(Boolean);
+            if (parts.length >= 2) {
+                return `${parts[0][0].toUpperCase()}&${parts[1][0].toUpperCase()}`;
+            }
+            return (namesStr.trim().slice(0, 2) || 'W').toUpperCase();
+        }
+
+        // Update Live Wedding Countdown on Stage 1
+        function updateWeddingCountdown() {
+            const daysEl = document.getElementById('cdDays');
+            const hoursEl = document.getElementById('cdHours');
+            const minsEl = document.getElementById('cdMins');
+            if (!daysEl || !hoursEl || !minsEl) return;
+
+            let targetDate = Date.parse(BACKEND_INVITATION_DATA.weddingDate);
+            if (isNaN(targetDate)) {
+                // Fallback 120 days from now if custom text date isn't directly parseable
+                targetDate = Date.now() + 120 * 24 * 60 * 60 * 1000;
+            }
+            const diffMs = Math.max(0, targetDate - Date.now());
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+
+            daysEl.textContent = String(days);
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(mins).padStart(2, '0');
+        }
+        setInterval(updateWeddingCountdown, 60000);
+
+        // =========================================================================
+        // RENDER BACKEND INVITATION DATA, GOOGLE MAPS, ICS & RSVP HANDLERS
+        // =========================================================================
+        function renderInvitationData() {
+            const data = BACKEND_INVITATION_DATA;
+            const monogram = extractMonogram(data.coupleNames);
+
+            const curtainMonogram = document.getElementById('curtainMonogram');
+            const curtainHeading = document.getElementById('curtainCoupleHeading');
+            if (curtainMonogram) curtainMonogram.textContent = monogram;
+            if (curtainHeading) curtainHeading.textContent = data.coupleNames;
+
+            if (mastheadMonogram) mastheadMonogram.textContent = monogram;
+            if (mastheadDateShort) {
+                mastheadDateShort.textContent = data.weddingDate.replace(/^[A-Za-z]+,\s*/, '');
+            }
+
+            // Stage 1
+            document.getElementById('card1Names').textContent = data.coupleNames;
+            document.getElementById('card1Subtitle').textContent = data.heroSubtitle;
+            document.getElementById('card1Date').textContent = data.weddingDate;
+            document.getElementById('card1City').textContent = `${data.venueName} • ${data.venueAddress}`;
+            document.getElementById('card1Arrival').textContent = data.arrivalNote;
+            updateWeddingCountdown();
+
+            // Stage 2
+            document.getElementById('card2Families').textContent = data.familiesLine;
+            document.getElementById('card2InviteBody').textContent = `“${data.inviteMessage}”`;
+            document.getElementById('card2StoryNote').textContent = data.storyNote;
+
+            // Stage 3 Timeline (With continuous champagne-gold vertical thread)
+            const timelineEl = document.getElementById('card3TimelineList');
+            timelineEl.innerHTML = '<div class="pointer-events-none absolute left-[3.55rem] top-2 bottom-2 w-px bg-amber-900/25"></div>';
+            (data.timeline || []).forEach((item) => {
+                if (!item.time && !item.title) return;
+                const row = document.createElement('div');
+                row.className = 'relative flex items-baseline gap-3.5';
+                row.innerHTML = `
+                    <span class="font-mono text-xs font-semibold text-amber-950 w-12 shrink-0">${item.time}</span>
+                    <span class="relative z-10 h-2 w-2 rounded-full bg-amber-900 ring-4 ring-white/70 shrink-0 translate-y-[-1px]"></span>
+                    <span class="fluid-body text-stone-900 font-medium">${item.title}</span>
+                `;
+                timelineEl.appendChild(row);
+            });
+
+            // Stage 4
+            document.getElementById('card4DressTitle').textContent = data.dressCode;
+            document.getElementById('card4DressDesc').textContent = data.dressDesc;
+            document.getElementById('card4TravelNote').textContent = data.travelNote;
+
+            // Stage 5 Venue & Embedded Google Map
+            document.getElementById('card5VenueName').textContent = data.venueName;
+            document.getElementById('card5VenueAddress').textContent = data.venueAddress;
+            document.getElementById('card5GateNote').textContent = data.gateNote;
+
+            const encodedQuery = encodeURIComponent(`${data.venueName}, ${data.venueAddress}`);
+            const mapIframe = document.getElementById('venueMapIframe');
+            const newMapSrc = `https://maps.google.com/maps?q=${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+            if (mapIframe.dataset.lastSrc !== newMapSrc) {
+                mapIframe.dataset.lastSrc = newMapSrc;
+                mapIframe.src = newMapSrc;
+            }
+            document.getElementById('openMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
+
+            // Stage 6 RSVP
+            document.getElementById('card6DeadlineBadge').textContent = data.rsvpDeadline;
+            document.getElementById('card6Sub').textContent = `Please confirm your attendance for ${data.coupleNames}’s wedding celebration.`;
+        }
+
+        function previewStage(stageIndex) {
+            if (!isVideoReady) return;
+            const range = STAGE_RANGES[stageIndex];
+            if (!range) return;
+            recalcScrollBounds();
+            const midFrac = stageIndex === 0 ? 0.02 : (stageIndex === 5 ? 0.98 : (range.start + range.end) * 0.5);
+            window.scrollTo({ top: midFrac * cachedMaxScroll, behavior: 'smooth' });
+        }
+
+        // Copy Venue Address (Uses execCommand fallback for iFrame compatibility)
+        function copyVenueAddress() {
+            const fullAddress = `${BACKEND_INVITATION_DATA.venueName}, ${BACKEND_INVITATION_DATA.venueAddress}`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = fullAddress;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Venue address copied to clipboard.');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Download .ics Calendar Invite
+        function downloadICS() {
+            const data = BACKEND_INVITATION_DATA;
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Scroll Wedding Invitation//EN',
+                'BEGIN:VEVENT',
+                `SUMMARY:Wedding of ${data.coupleNames}`,
+                `LOCATION:${data.venueName}, ${data.venueAddress}`,
+                `DESCRIPTION:${data.inviteMessage} (${data.dressCode})`,
+                `DTSTART:${data.icsStartUTC || '20271024T130000Z'}`,
+                `DTEND:${data.icsEndUTC || '20271024T220000Z'}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'wedding-invitation.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Calendar invite (.ics) downloaded.');
+        }
+
+        // Inline RSVP Form Submission (Posts to backend endpoint if configured)
+        function handleRSVPSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvpName').value.trim();
+            const attending = document.getElementById('rsvpAttending').value;
+            const guests = document.getElementById('rsvpGuests').value;
+            const dietary = document.getElementById('rsvpDietary').value.trim();
+
+            if (BACKEND_INVITATION_DATA.rsvpEndpoint) {
+                fetch(BACKEND_INVITATION_DATA.rsvpEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, attending, guests, dietary })
+                }).catch(() => {});
+            }
+
+            document.getElementById('rsvpFormWrapper').classList.add('hidden');
+            document.getElementById('rsvpConfirmation').classList.remove('hidden');
+
+            if (attending === 'yes') {
+                document.getElementById('rsvpConfirmHeading').textContent = `We Can’t Wait, ${name}!`;
+                document.getElementById('rsvpConfirmSub').textContent = `Your RSVP for ${guests} guest${guests === '1' ? '' : 's'} has been recorded for ${BACKEND_INVITATION_DATA.coupleNames}’s celebration.`;
+            } else {
+                document.getElementById('rsvpConfirmHeading').textContent = `You’ll Be Missed, ${name}`;
+                document.getElementById('rsvpConfirmSub').textContent = `Thank you for letting ${BACKEND_INVITATION_DATA.coupleNames} know. We will be thinking of you on the day.`;
+            }
+            showToast('RSVP response saved.');
+        }
+
+        function resetRSVPForm() {
+            document.getElementById('rsvpConfirmation').classList.add('hidden');
+            document.getElementById('rsvpFormWrapper').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // MOBILE PRESS-AND-HOLD AUTO-SCROLL HANDLERS
+        // =========================================================================
+        function startHoldScroll(e) {
+            if (e) {
+                e.preventDefault();
+            }
+            if (!isVideoReady) return;
+            recalcScrollBounds();
+            if (window.scrollY >= cachedMaxScroll - 2 || (!isFallbackCanvas && currentTime >= effectiveDuration - 0.05)) {
+                showToast('Reached the end of the invitation.');
+                return;
+            }
+            isHoldScrolling = true;
+            useFallbackHoldScroll = false;
+
+            // Play the native video directly inside this touch gesture for smooth 60fps mobile playback
+            if (!isFallbackCanvas && video.src) {
+                video.muted = true;
+                video.playsInline = true;
+                video.playbackRate = 0.85;
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        isVideoUnlocked = true;
+                    }).catch(() => {
+                        useFallbackHoldScroll = true;
+                    });
+                }
+            }
+
+            if (holdScrollBtn) {
+                holdScrollBtn.classList.add('bg-stone-900', 'text-white', 'border-stone-900', 'scale-95');
+                holdScrollBtn.classList.remove('bg-white/90', 'text-stone-800', 'border-stone-200/90');
+            }
+            if (holdScrollLabel) {
+                holdScrollLabel.textContent = 'Scrolling...';
+            }
+        }
+
+        function stopHoldScroll() {
+            if (!isHoldScrolling) return;
+            isHoldScrolling = false;
+
+            if (!isFallbackCanvas && !video.paused) {
+                video.pause();
+                currentTime = video.currentTime;
+                targetTime = currentTime;
+            }
+
+            if (holdScrollBtn) {
+                holdScrollBtn.classList.remove('bg-stone-900', 'text-white', 'border-stone-900', 'scale-95');
+                holdScrollBtn.classList.add('bg-white/90', 'text-stone-800', 'border-stone-200/90');
+            }
+            if (holdScrollLabel) {
+                holdScrollLabel.textContent = 'Hold to Scroll';
+            }
+        }
+
+        if (holdScrollBtn) {
+            holdScrollBtn.addEventListener('touchstart', startHoldScroll, { passive: false });
+            holdScrollBtn.addEventListener('touchend', stopHoldScroll, { passive: true });
+            holdScrollBtn.addEventListener('touchcancel', stopHoldScroll, { passive: true });
+            holdScrollBtn.addEventListener('mousedown', startHoldScroll);
+            holdScrollBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+        window.addEventListener('mouseup', stopHoldScroll, { passive: true });
+        window.addEventListener('blur', stopHoldScroll, { passive: true });
+
+        // =========================================================================
+        // BOOTSTRAP GUEST INVITATION EXPERIENCE
+        // =========================================================================
+        let hasBootstrapped = false;
+        function initInvitationExperience() {
+            if (hasBootstrapped) return;
+            hasBootstrapped = true;
+
+            renderInvitationData();
+            updateStageCards(0);
+
+            const backendVideoUrl = (BACKEND_INVITATION_DATA.videoUrl || '').trim();
+            if (backendVideoUrl) {
+                const extraCandidates = backendVideoUrl === 'wedding.mp4'
+                    ? ['wedding.mov', 'wedding.webm', 'Wedding.mp4']
+                    : [];
+                loadBackendVideo(backendVideoUrl, extraCandidates);
+            } else {
+                startFallbackSilhouette();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initInvitationExperience);
+        } else {
+            initInvitationExperience();
+        }
+        window.addEventListener('load', initInvitationExperience);
+    </script>
+</body>
+</html>
